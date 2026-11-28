@@ -18,7 +18,7 @@ in {
     heroic
   ];
 
-  home.file.".config/heroic/themes/custom.css".text = ''
+  home.file.".config/heroic/themes/custom.css".text = /* css */ ''
     body.custom {
       /* Backgrounds */
       --background: ${theme.base};

@@ -1,0 +1,92 @@
+--- a/languages/nix/injections.scm
++++ b/languages/nix/injections.scm
+@@ -165,3 +165,89 @@
+   ])
+   (#match? @_func "(^|\\.)writeRust(Bin)?$")
+   (#set! combined))
++
++;; ---------------------------------------------------------------------------
++;; CSS / KDL / XML / Kanata injections.
++;; Uses the @content / #set! language / #set! combined syntax of this extension.
++;; Applied declaratively from packages/nix-injections.patch.
++;; ---------------------------------------------------------------------------
++
++; hinted: /* css */ ''...''; # kdl; /* xml */; /* kanata */
++((comment) @_hint
++  .
++  [
++    (string_expression
++      ((string_fragment) @content
++        (#set! language "css")))
++    (indented_string_expression
++      ((string_fragment) @content
++        (#set! language "css")))
++  ]
++  (#match? @_hint "^(/\\*|#)\\s*css\\s*(\\*/)?$")
++  (#set! combined))
++
++((comment) @_hint
++  .
++  [
++    (string_expression
++      ((string_fragment) @content
++        (#set! language "kdl")))
++    (indented_string_expression
++      ((string_fragment) @content
++        (#set! language "kdl")))
++  ]
++  (#match? @_hint "^(/\\*|#)\\s*kdl\\s*(\\*/)?$")
++  (#set! combined))
++
++((comment) @_hint
++  .
++  [
++    (string_expression
++      ((string_fragment) @content
++        (#set! language "xml")))
++    (indented_string_expression
++      ((string_fragment) @content
++        (#set! language "xml")))
++  ]
++  (#match? @_hint "^(/\\*|#)\\s*xml\\s*(\\*/)?$")
++  (#set! combined))
++
++((comment) @_hint
++  .
++  [
++    (string_expression
++      ((string_fragment) @content
++        (#set! language "kanata")))
++    (indented_string_expression
++      ((string_fragment) @content
++        (#set! language "kanata")))
++  ]
++  (#match? @_hint "^(/\\*|#)\\s*kanata\\s*(\\*/)?$")
++  (#set! combined))
++
++; by option name, no hint needed
++(binding
++  attrpath: (_) @_path
++  expression: [
++    (string_expression
++      ((string_fragment) @content
++        (#set! language "css")))
++    (indented_string_expression
++      ((string_fragment) @content
++        (#set! language "css")))
++  ]
++  (#match? @_path "(^|\\.)(style|extraCss)$")
++  (#set! combined))
++
++(binding
++  attrpath: (_) @_path
++  expression: [
++    (string_expression
++      ((string_fragment) @content
++        (#set! language "kdl")))
++    (indented_string_expression
++      ((string_fragment) @content
++        (#set! language "kdl")))
++  ]
++  (#match? @_path "^programs\\.niri\\.config$|kdl\"\\.text$")
++  (#set! combined))

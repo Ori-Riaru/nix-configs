@@ -13,7 +13,7 @@
       then ''
         (defsrc
                 q    w    e    r    t    y    u    i    o    p
-          lshft a    s    d    f    g    h    j    k    l    ;    '
+          lctrl a    s    d    f    g    h    j    k    l    ;    '
                 z    x    c    v    b    n    m    ,    .    /
                               spc  esc  ret  ralt
         )
@@ -57,7 +57,7 @@
         chords-v2-min-idle 100
       '';
 
-      config = ''
+      config = /* kanata */ ''
         ${defsrc}
 
         ;; === Varibles ===

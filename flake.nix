@@ -27,6 +27,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    zed-extensions = {
+      url = "github:SwornSystems/nix-zed-extensions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # === Programs ===
 
     niri = {
@@ -251,7 +256,11 @@
       forAllSystems
       (system:
         import ./packages {
-          pkgs = nixpkgs.legacyPackages.${system};
+          pkgs = import nixpkgs {
+            inherit system;
+            overlays = [inputs.zed-extensions.overlays.default];
+            config.allowUnfree = true;
+          };
           inherit inputs;
         });
 

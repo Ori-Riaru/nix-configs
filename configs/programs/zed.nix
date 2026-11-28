@@ -1,10 +1,35 @@
 {
   config,
+  inputs,
   settings,
   pkgs,
   ...
 }: {
+  imports = [inputs.zed-extensions.homeManagerModules.default];
+
   stylix.targets.zed.enable = false;
+
+  programs.zed-editor-extensions = {
+    enable = true;
+    packages = with pkgs; [
+      zed-nix-with-injections
+      zed-extensions.toml
+      zed-extensions.lua
+      zed-extensions.dockerfile
+      zed-extensions.html
+      zed-extensions.svelte
+      zed-extensions.scss
+      zed-extensions.xml
+      zed-extensions.kdl
+      zed-extensions.make
+      zed-extensions.sql
+      zed-extensions.git-firefly
+      zed-extensions.charmed-icons
+      zed-extensions.material-icon-theme
+      zed-extensions.emmet
+      zed-kanata-extension
+    ];
+  };
 
   programs.zed-editor = {
     enable = true;
@@ -30,21 +55,7 @@
       basedpyright
       ruff
       prettier
-    ];
-
-    extensions = [
-      "nix"
-      "toml"
-      "lua"
-      "dockerfile"
-      "html"
-      "svelte"
-      "scss"
-      "xml"
-      "git-firefly"
-      "charmed-icons"
-      "material-icon-theme"
-      "emmet"
+      kanata-lsp
     ];
 
     userSettings = {
@@ -82,6 +93,26 @@
       use_system_prompts = true;
       minimum_contrast_for_highlights = 45.0;
       proxy = "";
+
+      # Extensions come from the store; don't let Zed replace them.
+      auto_install_extensions = {
+        "charmed-icons" = false;
+        dockerfile = false;
+        emmet = false;
+        "git-firefly" = false;
+        html = false;
+        kanata = false;
+        kdl = false;
+        lua = false;
+        make = false;
+        "material-icon-theme" = false;
+        nix = false;
+        scss = false;
+        sql = false;
+        svelte = false;
+        toml = false;
+        xml = false;
+      };
 
       prettier = {
         allowed = true;
@@ -134,21 +165,6 @@
       markdown_preview = {
         code_font_family = config.theme.fontMonospace;
       };
-      auto_install_extensions = {
-        "charmed-icons" = true;
-        dockerfile = true;
-        emmet = true;
-        "git-firefly" = true;
-        html = true;
-        lua = true;
-        "material-icon-theme" = true;
-        nix = true;
-        scss = true;
-        svelte = true;
-        toml = true;
-        xml = true;
-      };
-
       project_panel = {
         auto_open = {
           on_create = true;
@@ -586,6 +602,15 @@
               command = "prettier";
             };
           };
+        };
+        Kanata = {
+          auto_indent_on_paste = true;
+          linked_edits = true;
+          use_on_type_format = true;
+          show_whitespaces = "trailing";
+          format_on_save = "on";
+          wrap_guides = [];
+          language_servers = ["kanata-lsp"];
         };
         Lua = {
           auto_indent_on_paste = true;

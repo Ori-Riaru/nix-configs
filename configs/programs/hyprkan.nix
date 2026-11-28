@@ -1,10 +1,8 @@
 {
-  home.file.".config/kanata/apps.json".text = ''
-    [
+  home.file.".config/kanata/apps.json".text = builtins.toJSON [
       {
-        "class": "blender",
-        "layer": "blender"
-      },
-    ]
-  '';
+        "class" = "blender";
+        "layer" = "blender";
+      }
+    ];
 }

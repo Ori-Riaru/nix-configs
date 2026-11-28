@@ -19,18 +19,16 @@
     };
   };
 
-  home.file.".config/opencode/tui.json".text = ''
-    {
-      "theme": "system",
-      "attention": {
-        "enabled": true,
-            "sound": true,
-            "volume": 0.4,
-            "sound_pack": "opencode.default",
-            "sounds": {
-              "error": "./sounds/error.mp3"
-            }
-      }
-    }
-  '';
+  home.file.".config/opencode/tui.json".text = builtins.toJSON {
+      "theme" = "system";
+      "attention" = {
+        "enabled" = true;
+        "sound" = true;
+        "volume" = 0.4;
+        "sound_pack" = "opencode.default";
+        "sounds" = {
+          "error" = "./sounds/error.mp3";
+        };
+      };
+    };
 }

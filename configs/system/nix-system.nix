@@ -59,6 +59,7 @@
   nixpkgs = {
     overlays = [
       inputs.nur.overlays.default
+      outputs.overlays.zed-extensions
       outputs.overlays.additions
       outputs.overlays.modifications
       outputs.overlays.stable-packages

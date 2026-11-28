@@ -1,9 +1,9 @@
-{config, settings, ...}: {
+{config, ...}: {
   programs.walker = {
     config.theme = "Neutral Dark";
 
     themes."Neutral Dark" = {
-      style = ''
+      style = /* css */ ''
         /* stylelint-disable
             at-rule-no-unknown,
             selector-type-no-unknown,
@@ -228,7 +228,7 @@
       '';
 
       layouts = {
-        layout = ''
+        layout = /* xml */ ''
           <?xml version="1.0" encoding="UTF-8"?>
           <interface>
             <requires lib="gtk" version="4.0"></requires>
