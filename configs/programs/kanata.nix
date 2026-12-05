@@ -40,15 +40,15 @@
       "num"
       "gallium"
     ];
-    only = on:
+    except = enabled:
       builtins.concatStringsSep " "
-      (builtins.filter (l: !(builtins.elem l on)) allLayers);
+      (builtins.filter (l: !(builtins.elem l enabled)) allLayers);
   in {
     enable = true;
     
     keyboards."default" = {
       port = 8008;
-      extraDefCfg = ''
+      extraDefCfg = /* kbd */ ''
         process-unmapped-keys yes
         concurrent-tap-hold yes
         override-release-on-activation yes
@@ -57,7 +57,7 @@
         chords-v2-min-idle 100
       '';
 
-      config = /* kanata */ ''
+      config = /* kbd */ ''
         ${defsrc}
 
         ;; === Varibles ===
@@ -112,7 +112,6 @@
           open         C-o
           pallet       C-p
           launch       M-g
-          overview     M-o
           quit         M-q
           size         M-r
           size-back    M-C-r
@@ -148,7 +147,7 @@
           ;; Home row and thumb key
 
           t-esc   (tap-hold-release 0 $t-thumb esc (layer-while-held num) (require-prior-idle 0))
-          t-spc   (tap-hold 0 $nav-hold spc (layer-while-held nav))
+          t-spc   (tap-hold 0 $nav-hold spc (layer-while-held nav) (require-prior-idle 0))
           t-sym   (tap-hold-release 0 $t-thumb ret (layer-while-held sym) (require-prior-idle 0))
           t-bspc  (tap-hold-release 160 $t-thumb bspc (layer-while-held menu) (require-prior-idle 0))
           gamenum (tap-hold-release 0 $t-thumb esc (layer-while-held gamenum) (require-prior-idle 0))
@@ -277,18 +276,18 @@
         ;; === Overrides ===
         ;; Swaps the shift behaviour of keys
         
-        (defoverrides
-          (lsft bspc) (del)
-          (rsft bspc) (del)
-          (lsft .) (lsft /)
-          (rsft .) (lsft /)
-          (lsft /) (\)
-          (rsft /) (\)
+        (defoverridesv2
+          (lsft bspc) (del) () ()
+          (rsft bspc) (del) () ()
+          (lsft .) (lsft /) () (sym num)
+          (rsft .) (lsft /) () (sym num)
+          (lsft /) (\) () (sym num)
+          (rsft /) (\) () (sym num)
         )
 
         (defchordsv2
-          (x c) @cw 50 first-release (${only ["default" "gallium"]})
-          (s d) tab 50 first-release (${only ["default" "gallium"]})
+          (x c) @cw 50 first-release (${except ["default" "gallium"]})
+          (s d) tab 50 first-release (${except ["default" "gallium"]})
         )
 
         ;; === Layers ===
@@ -301,7 +300,7 @@
                   ;       q       j       k       x       b       m       w       v       z
                                           @t-esc  @t-spc  @t-sym  @t-bspc
         )
-              
+
         (deflayer qwerty
                    q        w        e        r        t        y        u        i        o        p
           caps     @hq-a    @hq-s    @hq-d    @hq-f    g        h        @hq-j    @hq-k    @hq-l    @hq-scln '
@@ -319,40 +318,40 @@
         ;; --- Symbols ---
 
         (deflayer num
-                  =       1       2       3       /       @%     @{      }      @?      @>
-         bspc     0       4       5       6       @*      @!     @lpar   @rpar  @_      @<      XX
-                  @^      7       8       9       @+     bksl    [       ]      @$      @@
-                                          XX      XX     XX      XX
+                  =       1       2       3       /       @%     @{      @}     @?      @>
+         @^       0       4       5       6       @*      @!     @lpar   @rpar  @_      @<      XX
+                  .       7       8       9       @+     bksl    [       ]      @$      @@
+                                          XX      XX     _       _
         )
 
         (deflayer sym
                 @%    grv   @dq   '     @~    @+    =     /     @_    @*
-          XX    @^    [     @{    @lpar @<    @>    @rpar @}    ]     @@    XX
+          _     @^    [     @{    @lpar @<    @>    @rpar @}    ]     @@    _
                 bksl  @$    @#    @&    @|    @!    @?    ;     @:    -
-                                  XX    XX    XX    XX
+                                  _     _     XX    XX
         )
 
         ;; --- Shortcuts ---
 
         (deflayer nav
-                       @quit        @full        @launch      @open        @pallet      @save        @undo        @copy        @cut         @paste
-          XX           @focus-left  @focus-up    @focus-down  @focus-right @monitor     @find        left         up           down         rght         '
-                       @back        @size-back   @size        @forward     @float       @sall        @sexpand     home         end          @sline
+                       @quit        @full        @launch      @open        @pallet      @save        @sexpand     @copy        @paste       @cut         
+          _            @focus-left  @focus-up    @focus-down  @focus-right @monitor     @find        left         up           down         rght         '
+                       @back        @size-back   @size        @forward     @float       @undo        @sall        home         end          @sline
                                                               XX           XX           @nav-shift   del
-        )
-
-        (deflayer nav-shift
-                        @close        @max          @websearch    @cw           @redo         @cliphist     F1            F2            F3            F4
-          XX            @move-left    @move-up      @move-down    @move-right   @move-monitor @replace      F5            F6            F7            F8           '
-                        _             @h-up         @h-down       _             _             _             F9            F10           F11           F12
-                                                                  XX            XX            XX            XX
         )
 
         (deflayer menu
                       @email      @google     @proton     @screenshot @pick-color @lights     @base       @game       @gametype   @qwerty
-          XX          @zed        @nautilus   @browser    @ghostty    @vesktop    @gallium    left        up          down        rght        '
+          _           @zed        @nautilus   @browser    @ghostty    @vesktop    @gallium    left        up          down        rght        '
                       @m-rec-1    @m-rec-2    @m-stop     @m-play-1   @m-play-2   prev        pp          volu        voldwn      next
                                                           _           _           XX          XX
+        )
+
+        (deflayer nav-shift
+                        @close        @max          @websearch    @cw           @redo         @cliphist     F1            F2            F3            F4
+          _             @move-left    @move-up      @move-down    @move-right   @move-monitor @replace      F5            F6            F7            F8           '
+                        _             @h-up         @h-down       _             _             _             F9            F10           F11           F12
+                                                                  XX            XX            XX            XX
         )
 
         ;; --- Gaming ---
@@ -361,21 +360,21 @@
                     tab      q        w        e        r        t        y        up       i        _
           @gametype lsft     a        s        d        f        g        left     down     rght     _        p
                     ctl      z        x        c        v        b        _        _        _        m
-                                              @gamenum spc      XX       @t-bspc
+                                              @gamenum spc       _        @t-bspc
         )
  
         (deflayer game-type
                     tab      '        ,        .        p        y        f        g        c        r
-          @gametype shft     a        o        e        u        i        d        h        t        n        s
+          @game     shft     a        o        e        u        i        d        h        t        n        s
                     ctl      ;        q        j        k        x        b        m        w        v
-                                               @gamenum spc      XX       @t-bspc
+                                               @gamenum spc      _       @t-bspc
         )
 
         (deflayer gamenum
                shft  1    2    3    -    @+   F1   F2   F3   F4
           ,    alt   4    5    6    0    @*   F5   F6   F7   F8   _
                ctl   7    8    9    .    =    F9   F10  F11  F12
-                              XX   XX   XX   XX
+                               XX   XX   _    _
         )
       '';
     };
