@@ -172,7 +172,7 @@
               vec3 coords_prev_geo = niri_curr_geo_to_prev_geo * coords_curr_geo;
               if (coords_prev_geo.x < eps || coords_prev_geo.x > 1.0 - eps ||
                   coords_prev_geo.y < eps || coords_prev_geo.y > 1.0 - eps) {
-                  return vec4(0.067, 0.067, 0.067, 1.0);
+                  return vec4(0.0784, 0.0784, 0.0784, 1.0);
               }
               vec3 coords_tex_prev = niri_geo_to_tex_prev * coords_prev_geo;
               return texture2D(niri_tex_prev, coords_tex_prev.st);
