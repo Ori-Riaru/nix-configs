@@ -173,7 +173,7 @@
 						:anchor "bottom right")
 	(box :class 'panel' :orientation 'vertical' :space-evenly false
 		(box :space-evenly false
-			(image :path "/mnt/nfs/riaru/Projects/nix-configs/users/riaru/avatar.png"
+			(image :path "/home/riaru/.cache/nix/avatar.png"
 					:image-width 64
 					:image-height 64
 			)

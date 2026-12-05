@@ -1,6 +1,8 @@
 {
   lib,
   osConfig,
+  config,
+  settings,
   ...
 }: let
   sys = name: osConfig.theme.${name};
@@ -8,15 +10,15 @@ in {
   options.theme = with lib; {
     avatar = mkOption {
       type = types.path;
-      default = "/mnt/nfs/riaru/Projects/nix-configs/users/riaru/avatar.png";
+      default = "${config.home.homeDirectory}/.cache/nix/avatar";
     };
     wallpaper = mkOption {
       type = types.path;
-      default = "/mnt/nfs/riaru/Projects/nix-configs/users/riaru/wallpaper.png";
+      default = "${config.home.homeDirectory}/.cache/nix/wallpaper";
     };
     wallpaper2 = mkOption {
       type = types.path;
-      default = "/mnt/nfs/riaru/Projects/nix-configs/users/riaru/wallpaper2.png";
+      default = "${config.home.homeDirectory}/.cache/nix/wallpaper2";
     };
     spacing-xs = mkOption {
       type = types.int;
@@ -318,6 +320,14 @@ in {
     brown-bright = mkOption {
       type = types.str;
       default = sys "brown-bright";
+    };
+  };
+
+  config = {
+    home.file = {
+      ".cache/nix/avatar".source = ../users/${settings.username}/avatar.png;
+      ".cache/nix/wallpaper".source = ../users/${settings.username}/wallpaper.png;
+      ".cache/nix/wallpaper2".source = ../users/${settings.username}/wallpaper2.png;
     };
   };
 }
