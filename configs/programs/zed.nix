@@ -82,7 +82,6 @@
       show_wrap_guides = true;
       rounded_selection = true;
       diff_view_style = "unified";
-      helix_mode = true;
       use_system_window_tabs = false;
       fullscreen_mode = "native";
       window_decorations = "server";
