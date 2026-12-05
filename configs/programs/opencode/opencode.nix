@@ -9,14 +9,11 @@
     }))
   ];
 
+  home.file.".config/opencode/AGENTS.md".source = ./system-prompt.md;
+
   home.file.".config/opencode/opencode.json".text = builtins.toJSON {
     "$schema" = "https://opencode.ai/config.json";
-    autoupdate = false;
-    agents = {
-      general = {
-        system = builtins.readFile ./system-prompt.md;
-      };
-    };
+    update = "disable";
   };
 
   home.file.".config/opencode/tui.json".text = builtins.toJSON {
