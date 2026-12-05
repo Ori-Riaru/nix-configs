@@ -327,11 +327,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796066311,
-        "narHash": "sha256-eJpMNE/0ncEv/deNrr8wxhF4E/LZqHeDFDOkumUoR8c=",
+        "lastModified": 1796401240,
+        "narHash": "sha256-glxniXYcE4w6t5i0SSfl2iRT1iNcT6n4J52KEZayFDA=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "84b10ba48b25ae0e8a87867684e5f025f550db58",
+        "rev": "d1cf0f656eb69a0d2806b8ca8c58eeaabb71de7c",
         "type": "github"
       },
       "original": {
@@ -601,11 +601,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792220953,
-        "narHash": "sha256-ZxWcle1hv2/qIlKkOkdTm60/ivHHR8b/EHx0qqQHoWE=",
+        "lastModified": 1796437846,
+        "narHash": "sha256-psIZ+P5VSAyU/1Rcdpw6EDLiMJrK+nd+PszpLOFCc3w=",
         "ref": "refs/heads/main",
-        "rev": "57e1db6c639df410e154ce17f9647e987f00f9c4",
-        "revCount": 1,
+        "rev": "50a7faa75999526503e868c9f700cfe57bed8530",
+        "revCount": 2,
         "type": "git",
         "url": "file:///mnt/nfs/riaru/Projects/site-router"
       },
