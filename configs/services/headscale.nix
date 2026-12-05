@@ -17,6 +17,10 @@
         magic_dns = true;
         base_domain = "hs.riaru.xyz";
         override_local_dns = false;
+        nameservers.global = [
+          "1.1.1.1"
+          "9.9.9.9"
+        ];
       };
       node.expiry = 0;
     };
