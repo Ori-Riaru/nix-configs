@@ -46,8 +46,10 @@
     };
   };
 
-  home.file.".config/lazygit/config.yml".text = ''
+  home.file.".config/lazygit/config.yml".text = /* yml */ ''
     # yaml-language-server: $schema=https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
     notARepository: 'skip'
+    git:
+      overrideGpg: true
   '';
 }
