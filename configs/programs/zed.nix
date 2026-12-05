@@ -27,6 +27,8 @@
       zed-extensions.charmed-icons
       zed-extensions.material-icon-theme
       zed-extensions.emmet
+      zed-extensions.codebook
+      zed-extensions.csv
       zed-kanata-extension
     ];
   };
