@@ -34,6 +34,8 @@
     "A+ /mnt/bulk/data - - - - ${mediaAcl}"
     "A+ /mnt/bulk/data/Movies - - - - ${mediaAcl}"
     "A+ /mnt/bulk/data/Shows - - - - ${mediaAcl}"
+    "A+ /data/nfs/riaru/Music - - - - u:jellyfin:rx,d:u:jellyfin:rx,u:lidarr:rwx,d:u:lidarr:rwx"
+    "A+ /data/nfs/riaru/Books - - - - u:jellyfin:rx,d:u:jellyfin:rx"
   ];
 
   environment.systemPackages = [
