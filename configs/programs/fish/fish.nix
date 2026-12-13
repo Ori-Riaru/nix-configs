@@ -1,4 +1,8 @@
-{settings, ...}: {
+{
+  pkgs,
+  settings,
+  ...
+}: {
   programs.fish = {
     enable = true;
     shellInit = ''
@@ -59,7 +63,6 @@
       update = "nix flake update --flake ${settings.configPath}";
       ns = "nix shell";
       repl = "nix repl /mnt/nfs/riaru/Projects/nix-configs";
-      pbrt = "/mnt/nfs/riaru/Projects/advanced-computer-graphics/assignment-2/pbrt-v3/build/pbrt";
 
       oc = "opencode --auto";
       ocr = "opencode --auto --continue";
