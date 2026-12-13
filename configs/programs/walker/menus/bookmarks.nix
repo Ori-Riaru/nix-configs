@@ -71,12 +71,6 @@ in {
         actions = {open = "xdg-open https://anilist.co/user/Riaru/animelist && ${focus-command}";};
       }
       {
-        text = "Proton";
-        icon = "/home/riaru/.config/elephant/icons/proton.svg";
-        keywords = ["email" "mail"];
-        actions = {open = "xdg-open https://ksuite.infomaniak.com/2478802/mail/0 && ${focus-command}";};
-      }
-      {
         text = "Claude";
         icon = "/home/riaru/.config/elephant/icons/claude.svg";
         keywords = ["claude" "ai"];
@@ -133,7 +127,7 @@ in {
         text = "Miruro";
         icon = "/home/riaru/.config/elephant/icons/miruro.svg";
         keywords = ["anime"];
-        actions = {open = "xdg-open https://www.miruro.to/ && ${focus-command}";};
+        actions = {open = "xdg-open https://miruro.cx/ && ${focus-command}";};
       }
       {
         text = "unicode";
@@ -152,6 +146,7 @@ in {
       }
       {
         text = "fmhy";
+        keywords = ["free"];
         icon = "/home/riaru/.config/elephant/icons/fmhy.svg";
         actions = {open = "xdg-open 'https://fmhy.net' && ${focus-command}";};
       }
