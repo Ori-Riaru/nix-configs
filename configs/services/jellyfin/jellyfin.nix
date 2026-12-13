@@ -47,19 +47,13 @@
   security.acme = {
     acceptTerms = true;
     defaults.email = settings.email;
+    # Work around Let's Encrypt ARI "replaces" 403 when lego renews this cert.
+    certs."riaru.undo.it".extraLegoRenewFlags = ["--ari-disable"];
   };
 
   services.nginx = {
     enable = true;
     virtualHosts."riaru.undo.it" = {
-      forceSSL = true;
-      enableACME = true;
-      locations."/" = {
-        proxyPass = "http://localhost:8096";
-        proxyWebsockets = true;
-      };
-    };
-    virtualHosts."jellyfin.riaru.xyz" = {
       forceSSL = true;
       enableACME = true;
       locations."/" = {

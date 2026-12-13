@@ -35,7 +35,6 @@
         mapping = {
           "riaru.xyz" = "${settings.serverLocalIP}";
           "ori.riaru.xyz" = "${settings.serverLocalIP}";
-          "jellyfin.riaru.xyz" = "${settings.serverLocalIP}";
           "cloud.riaru.xyz" = "${settings.serverLocalIP}";
           "matrix.riaru.xyz" = "${settings.serverLocalIP}";
           "livekit.riaru.xyz" = "${settings.serverLocalIP}";
