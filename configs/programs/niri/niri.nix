@@ -196,7 +196,11 @@
       }
     ];
 
-    spawn-at-startup = [];
+    spawn-at-startup = [
+      {
+        argv = ["openrgb" "--profile" "off"];
+      }
+    ];
 
     prefer-no-csd = true;
     screenshot-path = "~/Captures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
