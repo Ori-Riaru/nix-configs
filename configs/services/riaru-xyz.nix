@@ -50,6 +50,9 @@
       "/_matrix/" = {
         proxyPass = "http://127.0.0.1:6167";
       };
+      "/_continuwuity/" = {
+        proxyPass = "http://127.0.0.1:6167";
+      };
 
       "= /.well-known/matrix/server" = {
         return = ''200 '{"m.server":"matrix.riaru.xyz:443"}' '';
