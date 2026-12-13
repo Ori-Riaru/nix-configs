@@ -46,7 +46,7 @@
     # };
 
     walker = {
-      url = "github:Ori-Riaru/walker/update-flake";
+      url = "github:abenz1267/walker/dev";
       # inputs.elephant.follows = "elephant";
       inputs.nixpkgs.follows = "nixpkgs";
     };
