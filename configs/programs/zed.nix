@@ -29,6 +29,8 @@
       zed-extensions.emmet
       zed-extensions.codebook
       zed-extensions.csv
+      zed-extensions.path-server-lsp
+      zed-extensions.color-highlight
       zed-kanata-extension
     ];
   };
@@ -58,6 +60,8 @@
       ruff
       prettier
       kanata-lsp
+      path-server
+      color-lsp
     ];
 
     userSettings = {
@@ -98,6 +102,7 @@
       # Extensions come from the store; don't let Zed replace them.
       auto_install_extensions = {
         "charmed-icons" = false;
+        "color-highlight" = false;
         dockerfile = false;
         emmet = false;
         "git-firefly" = false;
@@ -108,6 +113,7 @@
         make = false;
         "material-icon-theme" = false;
         nix = false;
+        "path-server-lsp" = false;
         scss = false;
         sql = false;
         svelte = false;
@@ -116,7 +122,7 @@
       };
 
       prettier = {
-        allowed = true;
+        allowed = false;
       };
       vim = {
         show_edit_predictions_in_normal_mode = false;
@@ -532,7 +538,7 @@
           show_whitespaces = "trailing";
           format_on_save = "on";
           wrap_guides = [];
-          language_servers = ["clangd"];
+          language_servers = ["clangd" "path-server-lsp"];
           formatter = {
             external = {
               command = "clang-format";
@@ -546,7 +552,7 @@
           show_whitespaces = "trailing";
           format_on_save = "on";
           wrap_guides = [];
-          language_servers = ["clangd"];
+          language_servers = ["clangd" "path-server-lsp"];
           formatter = {
             external = {
               command = "clang-format";
@@ -560,7 +566,7 @@
           show_whitespaces = "trailing";
           format_on_save = "on";
           wrap_guides = [];
-          language_servers = ["vscode-css-language-server" "stylelint-lsp" "!tailwindcss-language-server"];
+          language_servers = ["vscode-css-language-server" "stylelint-lsp" "!tailwindcss-language-server" "path-server-lsp"];
         };
         Dockerfile = {
           auto_indent_on_paste = true;
@@ -578,7 +584,7 @@
           show_whitespaces = "trailing";
           format_on_save = "on";
           wrap_guides = [];
-          language_servers = ["gopls"];
+          language_servers = ["gopls" "path-server-lsp"];
         };
         JSON = {
           auto_indent_on_paste = true;
@@ -587,7 +593,7 @@
           show_whitespaces = "trailing";
           format_on_save = "on";
           wrap_guides = [];
-          language_servers = ["json-language-server"];
+          language_servers = ["json-language-server" "path-server-lsp"];
         };
         JavaScript = {
           auto_indent_on_paste = true;
@@ -596,7 +602,7 @@
           show_whitespaces = "trailing";
           format_on_save = "on";
           wrap_guides = [];
-          language_servers = ["typescript-language-server" "eslint" "!vtsls"];
+          language_servers = ["typescript-language-server" "eslint" "!vtsls" "path-server-lsp"];
           formatter = {
             external = {
               arguments = ["--stdin-filepath" "{buffer_path}"];
@@ -620,7 +626,7 @@
           show_whitespaces = "trailing";
           format_on_save = "on";
           wrap_guides = [];
-          language_servers = ["lua-language-server"];
+          language_servers = ["lua-language-server" "path-server-lsp"];
         };
         Markdown = {
           auto_indent_on_paste = true;
@@ -629,7 +635,7 @@
           show_whitespaces = "trailing";
           format_on_save = "off";
           wrap_guides = [];
-          language_servers = ["marksman"];
+          language_servers = ["marksman" "path-server-lsp"];
         };
         Nix = {
           auto_indent_on_paste = true;
@@ -638,7 +644,7 @@
           show_whitespaces = "trailing";
           format_on_save = "on";
           wrap_guides = [];
-          language_servers = ["nixd" "!nil"];
+          language_servers = ["nixd" "!nil" "color-lsp" "path-server-lsp"];
           formatter = {
             external = {
               arguments = ["--quiet" "--"];
@@ -653,7 +659,7 @@
           show_whitespaces = "trailing";
           format_on_save = "on";
           wrap_guides = [];
-          language_servers = ["basedpyright" "ruff"];
+          language_servers = ["basedpyright" "ruff" "path-server-lsp"];
           formatter = {
             language_server = {
               name = "ruff";
@@ -667,7 +673,8 @@
           show_whitespaces = "trailing";
           format_on_save = "on";
           wrap_guides = [];
-          language_servers = ["rust-analyzer"];
+          language_servers = ["rust-analyzer" "path-server-lsp"];
+          formatter = "language_server";
         };
         SCSS = {
           auto_indent_on_paste = true;
@@ -676,7 +683,7 @@
           show_whitespaces = "trailing";
           format_on_save = "on";
           wrap_guides = [];
-          language_servers = ["vscode-css-language-server" "stylelint-lsp" "!tailwindcss-language-server"];
+          language_servers = ["vscode-css-language-server" "stylelint-lsp" "!tailwindcss-language-server" "path-server-lsp"];
         };
         "Shell Script" = {
           auto_indent_on_paste = true;
@@ -685,7 +692,7 @@
           show_whitespaces = "trailing";
           format_on_save = "on";
           wrap_guides = [];
-          language_servers = ["bash-language-server"];
+          language_servers = ["bash-language-server" "path-server-lsp"];
         };
         Svelte = {
           auto_indent_on_paste = true;
@@ -694,7 +701,7 @@
           show_whitespaces = "trailing";
           format_on_save = "on";
           wrap_guides = [];
-          language_servers = ["svelte-language-server"];
+          language_servers = ["svelte-language-server" "path-server-lsp"];
         };
         TOML = {
           auto_indent_on_paste = true;
@@ -703,7 +710,7 @@
           show_whitespaces = "trailing";
           format_on_save = "on";
           wrap_guides = [];
-          language_servers = ["taplo"];
+          language_servers = ["taplo" "path-server-lsp"];
         };
         TSX = {
           auto_indent_on_paste = true;
@@ -712,7 +719,7 @@
           show_whitespaces = "trailing";
           format_on_save = "on";
           wrap_guides = [];
-          language_servers = ["typescript-language-server" "eslint" "!vtsls"];
+          language_servers = ["typescript-language-server" "eslint" "!vtsls" "path-server-lsp"];
           formatter = {
             external = {
               arguments = ["--stdin-filepath" "{buffer_path}"];
@@ -727,7 +734,7 @@
           show_whitespaces = "trailing";
           format_on_save = "on";
           wrap_guides = [];
-          language_servers = ["typescript-language-server" "eslint" "!vtsls"];
+          language_servers = ["typescript-language-server" "eslint" "!vtsls" "path-server-lsp"];
           formatter = {
             external = {
               arguments = ["--stdin-filepath" "{buffer_path}"];
@@ -742,11 +749,20 @@
           show_whitespaces = "trailing";
           format_on_save = "on";
           wrap_guides = [];
-          language_servers = ["yaml-language-server"];
+          language_servers = ["yaml-language-server" "path-server-lsp"];
         };
       };
 
       lsp = {
+        # The extensions download prebuilt, dynamically-linked binaries that
+        # NixOS cannot execute. Point them at the Nix-packaged binaries instead.
+        path-server-lsp = {
+          binary.path = "${pkgs.path-server}/bin/path-server";
+        };
+        color-lsp = {
+          binary.path = "${pkgs.color-lsp}/bin/color-lsp";
+        };
+
         nixd = {
           initialization_options = {
             options = {
@@ -853,6 +869,18 @@
         bindings = {
           "ctrl-o" = "file_finder::Toggle";
           "ctrl-shift-p" = "command_palette::Toggle";
+        };
+      }
+      {
+        "context" = "Editor";
+        "bindings" = {
+          "ctrl-k" = "editor::ToggleFold";
+        };
+      }
+      {
+        "context" = "Editor";
+        "unbind" = {
+          "ctrl-k ctrl-l" = "editor::ToggleFold";
         };
       }
     ];

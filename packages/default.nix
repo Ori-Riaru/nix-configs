@@ -15,4 +15,6 @@ in {
   });
   zed-kanata-extension = zedKanata.extension;
   kanata-lsp = zedKanata.languageServer;
+  path-server = pkgs.callPackage ./path-server.nix {};
+  color-lsp = pkgs.callPackage ./color-lsp.nix {};
 }
