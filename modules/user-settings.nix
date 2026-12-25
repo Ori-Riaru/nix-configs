@@ -10,15 +10,15 @@ in {
   options.theme = with lib; {
     avatar = mkOption {
       type = types.path;
-      default = "${config.home.homeDirectory}/.cache/nix/avatar";
+      default = "${config.home.homeDirectory}/.cache/nix/avatar.png";
     };
     wallpaper = mkOption {
       type = types.path;
-      default = "${config.home.homeDirectory}/.cache/nix/wallpaper";
+      default = "${config.home.homeDirectory}/.cache/nix/wallpaper.png";
     };
     wallpaper2 = mkOption {
       type = types.path;
-      default = "${config.home.homeDirectory}/.cache/nix/wallpaper2";
+      default = "${config.home.homeDirectory}/.cache/nix/wallpaper2.png";
     };
     spacing-xs = mkOption {
       type = types.int;
@@ -325,9 +325,9 @@ in {
 
   config = {
     home.file = {
-      ".cache/nix/avatar".source = ../users/${settings.username}/avatar.png;
-      ".cache/nix/wallpaper".source = ../users/${settings.username}/wallpaper.png;
-      ".cache/nix/wallpaper2".source = ../users/${settings.username}/wallpaper2.png;
+      ".cache/nix/avatar.png".source = ../users/${settings.username}/avatar.png;
+      ".cache/nix/wallpaper.png".source = ../users/${settings.username}/wallpaper.png;
+      ".cache/nix/wallpaper2.png".source = ../users/${settings.username}/wallpaper2.png;
     };
   };
 }
